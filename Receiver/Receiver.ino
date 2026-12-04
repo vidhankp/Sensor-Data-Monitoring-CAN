@@ -1,4 +1,4 @@
-/*
+/* 
   Sensor Data Monitoring over CAN Bus
   Node: RECEIVER
   MCU: Arduino Uno (ATmega328P)
@@ -8,7 +8,7 @@
     MCP2515 INT -> D2
     SPI: MOSI D11, MISO D12, SCK D13
 
-  LCD 16x2 (4-bit mode; reconstructed pin assignment):
+  LCD 16x2 (4-bit mode):
     RS -> D7
     EN -> D6
     D4 -> D5
@@ -25,7 +25,7 @@
 
   IMPORTANT:
     - Match CAN bitrate and MCP2515 oscillator to the transmitter.
-    - Confirm the LCD wiring and buzzer driver against your actual prototype.
+    - Confirm the LCD wiring and buzzer driver for your module.
 */
 
 #include <SPI.h>
