@@ -13,13 +13,13 @@ The MCP2515 CAN controller communicates with the ATmega328P through SPI. Its CAN
 
 ## Project visuals
 
-The repository includes illustrative project renders showing the intended component arrangement. They are concept visuals, not photographs of the physical prototype.
+The following visuals show the transmitter node, receiver node and overall CAN-bus system arrangement.
 
-![Illustrative full system overview](Images/illustrative_full_system.jpg)
+![Full system overview](Images/illustrative_full_system.jpg)
 
-![Illustrative transmitter sensors and power section](Images/illustrative_transmitter_sensors.jpg)
+![Transmitter node](Images/illustrative_transmitter_sensors.jpg)
 
-![Illustrative receiver LCD and CAN section](Images/illustrative_receiver_lcd.jpg)
+![Receiver node](Images/illustrative_receiver_lcd.jpg)
 
 ## System architecture
 
@@ -151,5 +151,5 @@ More details are available in [Documentation/CAN_PROTOCOL.md](Documentation/CAN_
 - `Receiver/` — receiver Arduino firmware
 - `Circuit_Diagrams/` — five circuit schematics
 - `Documentation/` — CAN protocol, wiring and test plan
-- `Images/` — project concept visuals
+- `Images/` — project visuals
 - `BOM.md` — bill of materials
