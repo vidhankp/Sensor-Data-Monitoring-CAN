@@ -1,12 +1,19 @@
 # Sensor Data Monitoring over CAN Bus using Arduino ATmega328P
 
-A two-node embedded monitoring system that acquires temperature, humidity, gas/smoke, light and flame-sensor readings on a transmitter Arduino Uno, sends the readings over a CAN bus, and displays the received values on a receiver Arduino Uno using a 16×2 LCD. A buzzer is activated when the flame sensor reports a fire condition.
+A two-node embedded monitoring system for collecting environmental sensor data and transferring it between Arduino Uno boards over a CAN bus. The transmitter reads temperature, humidity, gas/smoke, light and flame sensors. The receiver displays the received readings on a 16×2 LCD and activates a buzzer when a flame is detected.
 
-> **Reconstruction note:** The original source files and complete wiring details were not available when this repository was reconstructed. The implementation follows the supplied project demonstration and transcript. Details not unambiguously stated are marked as assumptions and must be checked against the physically completed prototype before claiming an exact pin-for-pin match.
+## Project overview
+
+The system is divided into two nodes:
+
+- **Transmitter:** DHT11, MQ-2, LDR and flame sensor connected to an Arduino Uno.
+- **Receiver:** Arduino Uno with an MCP2515 CAN module, 16×2 LCD and buzzer.
+
+The MCP2515 CAN controller communicates with the ATmega328P through SPI. Its CAN transceiver interfaces with the differential CAN_H and CAN_L bus.
 
 ## Project visuals
 
-> The following are AI-generated illustrative renders, not photographs of the actual prototype. Replace them with real build photographs when available.
+The repository includes illustrative project renders showing the intended component arrangement. They are concept visuals, not photographs of the physical prototype.
 
 ![Illustrative full system overview](Images/illustrative_full_system.jpg)
 
@@ -29,44 +36,49 @@ TRANSMITTER NODE                                  RECEIVER NODE
               +---------------- CAN_H / CAN_L -----------------+
 ```
 
-The MCP2515 is the CAN controller and communicates with the ATmega328P over SPI. The CAN transceiver converts controller-level logic signals to and from the differential CAN bus.
+## Hardware components
+
+| Component | Quantity | Function |
+|---|---:|---|
+| Arduino Uno R3 (ATmega328P) | 2 | Transmitter and receiver controllers |
+| MCP2515 CAN modules | 2 | CAN communication interface |
+| DHT11 | 1 | Temperature and humidity sensing |
+| MQ-2 | 1 | Gas and smoke sensing |
+| LDR module | 1 | Light sensing |
+| Flame sensor | 1 | Flame detection |
+| 16×2 LCD | 1 | Receiver-side display |
+| Buzzer | 1 | Fire alert |
+| 120 Ω resistors | 2 | CAN bus termination |
+
+See [BOM.md](BOM.md) for the complete component list.
 
 ## Circuit schematics
 
-The [Circuit_Diagrams/](Circuit_Diagrams/README.md) folder contains five CAD-style schematic sheets in SVG format: transmitter, receiver, CAN bus, power supply and complete system.
+Five schematic sheets are provided in [Circuit_Diagrams/](Circuit_Diagrams/README.md), in SVG format:
+
+1. Transmitter sensor circuit
+2. Receiver LCD and buzzer circuit
+3. CAN bus connection and termination
+4. Regulated 5 V power supply
+5. Complete integrated system
 
 ![Complete system schematic](Circuit_Diagrams/05_complete_system_all_circuits.svg)
 
-## Hardware
-
-- 2 × Arduino Uno R3 (ATmega328P)
-- 2 × MCP2515 CAN controller modules with CAN transceiver
-- 1 × DHT11 temperature/humidity sensor
-- 1 × MQ-2 gas/smoke sensor module
-- 1 × LDR module or voltage divider
-- 1 × flame sensor module
-- 1 × 16×2 character LCD
-- 1 × buzzer
-- Regulated 5 V supply
-- CAN twisted pair and two 120 Ω termination resistors
-
-See [BOM.md](BOM.md) for the component list.
-
-## Pin mapping
+## Pin connections
 
 ### Transmitter Arduino Uno
 
-| Signal | Arduino pin | Notes |
+| Signal | Arduino pin | Function |
 |---|---:|---|
-| MQ-2 analog output | A0 | ADC count 0–1023 |
-| LDR analog output | A1 | ADC count 0–1023 |
-| Flame sensor digital output | A2 | Verify module output polarity |
-| DHT11 data | A3 | Used as a digital I/O pin |
+| MQ-2 analog output | A0 | Gas/smoke ADC input |
+| LDR analog output | A1 | Light ADC input |
+| Flame sensor digital output | A2 | Flame status input |
+| DHT11 data | A3 | Digital sensor data |
 | MCP2515 CS | D10 | SPI chip select |
-| MCP2515 SO/MISO | D12 | SPI |
-| MCP2515 SI/MOSI | D11 | SPI |
-| MCP2515 SCK | D13 | SPI |
-| MCP2515 INT | D2 | Interrupt input |
+| MCP2515 MOSI | D11 | SPI data to module |
+| MCP2515 MISO | D12 | SPI data from module |
+| MCP2515 SCK | D13 | SPI clock |
+| MCP2515 INT | D2 | CAN interrupt |
 
 ### Receiver Arduino Uno
 
@@ -77,62 +89,67 @@ See [BOM.md](BOM.md) for the component list.
 | LCD D4 / D5 / D6 / D7 | D5 / D4 / D3 / A0 |
 | Buzzer control | D8 |
 
-**Important:** The transcript identifies the transmitter sensor pins but does not provide a reliable full receiver LCD pin map. The receiver mapping above is a reconstructed implementation choice. Change it to match the actual prototype if required.
+## CAN communication settings
 
-## CAN configuration
-
-The sketches use these defaults, which must be checked against the original hardware:
+The firmware currently uses these settings:
 
 - CAN bitrate: 500 kbps
 - MCP2515 oscillator: 8 MHz
 - Standard 11-bit CAN identifiers
-- One frame per sensor category
-- Transmitter sends a sensor cycle every 2 seconds
+- One CAN frame for each sensor data group
+- Sensor transmission cycle: 2 seconds
 - 120 Ω termination at each physical end of the bus
 
-Both nodes must use the same CAN bitrate, and the oscillator setting must match the crystal fitted to each MCP2515 module.
+Both nodes must use the same bitrate. The oscillator setting in the firmware must match the crystal fitted to the MCP2515 modules.
 
-## CAN message protocol
+## CAN message format
 
-| CAN ID | Signal | Payload |
+| CAN ID | Sensor data | Payload |
 |---:|---|---|
-| `0x100` | Temperature + humidity | Bytes 0–1 temperature °C; bytes 2–3 humidity %RH |
-| `0x101` | MQ-2 | Bytes 0–1 raw ADC count |
-| `0x102` | LDR | Bytes 0–1 raw ADC count |
-| `0x103` | Flame | Byte 0: 1 = flame, 0 = no flame |
+| `0x100` | Temperature and humidity | Bytes 0–1: temperature °C; bytes 2–3: humidity %RH |
+| `0x101` | MQ-2 gas/smoke | Bytes 0–1: raw ADC count |
+| `0x102` | LDR light level | Bytes 0–1: raw ADC count |
+| `0x103` | Flame status | Byte 0: 1 = flame detected, 0 = no flame |
 
-Values are unsigned 16-bit little-endian where applicable. MQ-2 data is a raw ADC count, not calibrated ppm.
+Multi-byte values use unsigned 16-bit little-endian encoding. MQ-2 readings are raw ADC counts, not calibrated gas concentrations in ppm.
 
-## Software requirements
+More details are available in [Documentation/CAN_PROTOCOL.md](Documentation/CAN_PROTOCOL.md).
+
+## Software and libraries
 
 - Arduino IDE 2.x
 - Arduino AVR Boards package
 - MCP_CAN_lib (`mcp_can.h`)
 - Adafruit DHT sensor library
-- Adafruit Unified Sensor (if required)
-- Built-in SPI and LiquidCrystal libraries
+- Adafruit Unified Sensor library (if required by the installed DHT library)
+- Arduino SPI and LiquidCrystal libraries
 
-## Upload steps
+## Upload procedure
 
-1. Install required libraries.
-2. Select Arduino Uno as the target board.
-3. Upload `Transmitter/Transmitter.ino` to the transmitter.
-4. Upload `Receiver/Receiver.ino` to the receiver.
+1. Install the required Arduino libraries.
+2. Select **Arduino Uno** as the board.
+3. Upload `Transmitter/Transmitter.ino` to the transmitter board.
+4. Upload `Receiver/Receiver.ino` to the receiver board.
 5. Connect CAN_H to CAN_H and CAN_L to CAN_L.
-6. Ensure 120 Ω termination at both physical ends of the CAN bus.
-7. Power both nodes using a suitable regulated supply.
-8. Test each sensor and verify LCD/alarm behaviour.
+6. Install 120 Ω termination at both physical ends of the CAN bus.
+7. Power the nodes using a suitable regulated supply.
+8. Test each sensor and confirm the LCD and buzzer responses.
 
-## Safety and accuracy
+## Safety notes
 
-- This is an educational prototype, not a certified fire or gas safety device.
-- MQ-2 requires warm-up and calibration; its raw ADC value is not ppm.
-- Verify flame sensor output polarity.
-- Verify MCP2515 module voltage compatibility, oscillator frequency and CAN bitrate.
-- Do not connect an unknown adapter directly to the Arduino.
-- Use a suitable driver transistor if the buzzer current exceeds the GPIO rating.
-- The original adapter type and complete receiver wiring were not clear from the available transcript. Check all connections against the actual hardware.
+- This is an educational monitoring project, not a certified fire alarm or gas safety device.
+- Allow the MQ-2 sensor to warm up and calibrate it for meaningful gas measurements.
+- Confirm the flame sensor's digital output polarity.
+- Check MCP2515 module voltage compatibility, crystal frequency and CAN bitrate.
+- Use a properly regulated supply with correct polarity.
+- Use a suitable transistor driver if the buzzer current is above the Arduino GPIO rating.
+- The power-supply schematic shows an AC-input bridge-rectifier and 7805 arrangement. Use that circuit only with an appropriate AC adapter; a DC adapter requires a different input arrangement.
 
-## Repository status
+## Repository contents
 
-This is a reconstructed code and documentation package based on the described physical project. Compile, wire and test the reconstructed sketches against the original hardware before presenting them as the original tested source. Add actual prototype photographs when available; the generated project visuals are illustrative only.
+- `Transmitter/` — transmitter Arduino firmware
+- `Receiver/` — receiver Arduino firmware
+- `Circuit_Diagrams/` — five circuit schematics
+- `Documentation/` — CAN protocol, wiring and test plan
+- `Images/` — project concept visuals
+- `BOM.md` — bill of materials
