@@ -1,12 +1,12 @@
-# Wiring Notes
+# Wiring Reference
 
-This is the reconstructed reference wiring. Confirm each module's labels and your actual prototype before powering it.
+## MCP2515-to-Arduino Uno SPI connections
 
-## Common MCP2515-to-Uno SPI wiring (both nodes)
+Use the following connections for both transmitter and receiver nodes.
 
 | MCP2515 module | Arduino Uno |
 |---|---|
-| VCC | 5 V, only if module is 5 V-compatible |
+| VCC | 5 V, if the module supports 5 V |
 | GND | GND |
 | CS | D10 |
 | SO | D12 (MISO) |
@@ -14,7 +14,7 @@ This is the reconstructed reference wiring. Confirm each module's labels and you
 | SCK | D13 |
 | INT | D2 |
 
-## Transmitter sensors
+## Transmitter sensor connections
 
 | Sensor | Sensor pin | Arduino Uno |
 |---|---|---|
@@ -23,11 +23,11 @@ This is the reconstructed reference wiring. Confirm each module's labels and you
 | MQ-2 | AO | A0 |
 | MQ-2 | VCC/GND | Module-rated supply/GND |
 | LDR module | AO | A1 |
-| Flame module | DO | A2 |
+| Flame sensor module | DO | A2 |
 
-The DHT11 uses a digital one-wire-style data interface; A3 is being used as a digital I/O pin, not as an analog input. If using a bare DHT11 rather than a breakout module, use the required pull-up resistor on the data line.
+The DHT11 uses a digital data interface. Pin A3 is configured as a digital I/O pin. A bare DHT11 requires the appropriate pull-up resistor on its data line; many sensor breakout modules include it.
 
-## Receiver LCD and buzzer
+## Receiver LCD and buzzer connections
 
 | LCD / buzzer | Arduino Uno |
 |---|---|
@@ -41,13 +41,17 @@ The DHT11 uses a digital one-wire-style data interface; A3 is being used as a di
 | LCD VSS | GND |
 | LCD VDD | 5 V |
 | LCD VO | Wiper of contrast potentiometer |
-| Buzzer + | D8 via suitable driver if needed |
+| Buzzer + | D8 through a suitable driver, if required |
 | Buzzer − | GND |
 
-## CAN bus
+## CAN bus connections
 
 - Connect CAN_H on one module to CAN_H on the other.
 - Connect CAN_L on one module to CAN_L on the other.
-- Ensure a common reference ground between nodes where required by the transceiver/module design.
-- Add 120 Ω between CAN_H and CAN_L at each physical end of the bus.
-- Do not add extra termination resistors at intermediate nodes.
+- Provide a common reference ground where required by the transceiver modules.
+- Install 120 Ω between CAN_H and CAN_L at each physical end of the bus.
+- Do not install additional termination resistors at intermediate nodes.
+
+## Configuration checks
+
+Before powering the circuit, check the module labels and board pinouts. Both MCP2515 nodes must use the same CAN bitrate, and the oscillator setting in the firmware must match the crystal fitted to each module. Confirm flame-sensor output polarity and buzzer-drive requirements.
