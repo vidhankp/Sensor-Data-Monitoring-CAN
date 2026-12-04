@@ -13,13 +13,13 @@ The MCP2515 CAN controller communicates with the ATmega328P through SPI. Its CAN
 
 ## Project visuals
 
-The following visuals show the transmitter node, receiver node and overall CAN-bus system arrangement.
+The following visuals show the transmitter node, receiver node and overall CAN-bus system arrangement. The artwork is provided in 1600 × 900 SVG format and remains sharp when enlarged.
 
-![Full system overview](Images/illustrative_full_system.jpg)
+![Full system overview](Images/system_overview.svg)
 
-![Transmitter node](Images/illustrative_transmitter_sensors.jpg)
+![Transmitter node](Images/transmitter_node.svg)
 
-![Receiver node](Images/illustrative_receiver_lcd.jpg)
+![Receiver node](Images/receiver_node.svg)
 
 ## System architecture
 
