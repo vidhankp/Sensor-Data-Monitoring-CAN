@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000">
+<rect width="100%" height="100%" fill="#fff"/>
+<rect x="24" y="24" width="1552" height="952" fill="none" stroke="#a6afb4" stroke-width="1.2"/>
+<style>
+text{font-family:Arial,Helvetica,sans-serif;fill:#354149}
+.title{font-size:28px;font-weight:600}.sub{font-size:15px;fill:#6d797f}
+.wire{stroke:#78b9a7;stroke-width:2;fill:none;stroke-linecap:square;stroke-linejoin:round}
+.sym{stroke:#3f4c53;stroke-width:2;fill:#fff}.thin{stroke:#3f4c53;stroke-width:1.5;fill:none}
+.ref{font-size:13px;fill:#78848a;font-weight:600}.part{font-size:18px;font-weight:600}
+.pin{font-size:13px;fill:#4d5a61}.net{font-size:13px;fill:#478d7b;font-weight:600}
+.small{font-size:12px;fill:#6a777d}.value{font-size:14px;fill:#45535a;font-weight:600}
+</style>
+<text x="60" y="72" class="title">CAN BUS — INTERFACE AND TERMINATION</text>
+<text x="60" y="100" class="sub">Two CAN controller/transceiver nodes connected on a differential bus</text>
+<line x1="60" y1="122" x2="1540" y2="122" stroke="#657178" stroke-width="1.2"/>
+
+<!-- left and right module symbols -->
+<text x="115" y="255" class="ref">U1</text><rect x="115" y="270" width="330" height="420" class="sym"/>
+<text x="280" y="315" text-anchor="middle" class="part">MCP2515 + CAN</text><text x="280" y="340" text-anchor="middle" class="small">Transmitter node</text>
+<line x1="75" y1="405" x2="115" y2="405" class="wire"/><text x="65" y="410" text-anchor="end" class="pin">CS</text><line x1="75" y1="440" x2="115" y2="440" class="wire"/><text x="65" y="445" text-anchor="end" class="pin">MOSI</text><line x1="75" y1="475" x2="115" y2="475" class="wire"/><text x="65" y="480" text-anchor="end" class="pin">MISO</text><line x1="75" y1="510" x2="115" y2="510" class="wire"/><text x="65" y="515" text-anchor="end" class="pin">SCK</text><line x1="75" y1="545" x2="115" y2="545" class="wire"/><text x="65" y="550" text-anchor="end" class="pin">INT</text><line x1="75" y1="580" x2="115" y2="580" class="wire"/><text x="65" y="585" text-anchor="end" class="pin">+5V</text><line x1="75" y1="615" x2="115" y2="615" class="wire"/><text x="65" y="620" text-anchor="end" class="pin">GND</text>
+<text x="1155" y="255" class="ref">U2</text><rect x="1155" y="270" width="330" height="420" class="sym"/>
+<text x="1320" y="315" text-anchor="middle" class="part">MCP2515 + CAN</text><text x="1320" y="340" text-anchor="middle" class="small">Receiver node</text>
+<line x1="1115" y1="460" x2="1155" y2="460" class="wire"/><text x="1105" y="465" text-anchor="end" class="pin">CAN_H</text><line x1="1115" y1="560" x2="1155" y2="560" class="wire"/><text x="1105" y="565" text-anchor="end" class="pin">CAN_L</text>
+<!-- bus pair -->
+<line x1="445" y1="460" x2="1155" y2="460" class="wire"/><line x1="445" y1="560" x2="1155" y2="560" class="wire"/>
+<text x="800" y="438" text-anchor="middle" class="net">CAN_H</text><text x="800" y="585" text-anchor="middle" class="net">CAN_L</text>
+<!-- terminations -->
+<line x1="520" y1="460" x2="520" y2="485" class="wire"/><rect x="488" y="485" width="64" height="70" class="sym"/><text x="520" y="525" text-anchor="middle" class="value">120Ω</text><line x1="520" y1="555" x2="520" y2="560" class="wire"/><text x="520" y="580" text-anchor="middle" class="ref">R1</text>
+<line x1="1080" y1="460" x2="1080" y2="485" class="wire"/><rect x="1048" y="485" width="64" height="70" class="sym"/><text x="1080" y="525" text-anchor="middle" class="value">120Ω</text><line x1="1080" y1="555" x2="1080" y2="560" class="wire"/><text x="1080" y="580" text-anchor="middle" class="ref">R2</text>
+<!-- annotations -->
+<rect x="180" y="780" width="1240" height="120" class="thin"/>
+<text x="220" y="820" class="part">Two-wire differential CAN bus</text>
+<text x="220" y="850" class="small">CAN_H connects to CAN_H · CAN_L connects to CAN_L · 120 Ω at each physical bus end</text>
+<text x="220" y="875" class="small">Both CAN nodes use the same nominal bitrate; MCP2515 crystal setting must match each module.</text>
+
+</svg>

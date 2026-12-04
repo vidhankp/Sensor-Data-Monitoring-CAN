@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000">
+<rect width="100%" height="100%" fill="#fff"/>
+<rect x="24" y="24" width="1552" height="952" fill="none" stroke="#a6afb4" stroke-width="1.2"/>
+<style>
+text{font-family:Arial,Helvetica,sans-serif;fill:#354149}
+.title{font-size:28px;font-weight:600}.sub{font-size:15px;fill:#6d797f}
+.wire{stroke:#78b9a7;stroke-width:2;fill:none;stroke-linecap:square;stroke-linejoin:round}
+.sym{stroke:#3f4c53;stroke-width:2;fill:#fff}.thin{stroke:#3f4c53;stroke-width:1.5;fill:none}
+.ref{font-size:13px;fill:#78848a;font-weight:600}.part{font-size:18px;font-weight:600}
+.pin{font-size:13px;fill:#4d5a61}.net{font-size:13px;fill:#478d7b;font-weight:600}
+.small{font-size:12px;fill:#6a777d}.value{font-size:14px;fill:#45535a;font-weight:600}
+</style>
+<text x="60" y="72" class="title">RECEIVER NODE — CIRCUIT SCHEMATIC</text>
+<text x="60" y="100" class="sub">Arduino Uno / ATmega328P, MCP2515, 16×2 LCD in 4-bit mode and buzzer</text>
+<line x1="60" y1="122" x2="1540" y2="122" stroke="#657178" stroke-width="1.2"/>
+
+<!-- Arduino -->
+<text x="95" y="190" class="ref">U1</text><rect x="95" y="205" width="350" height="600" class="sym"/>
+<text x="270" y="245" text-anchor="middle" class="part">ARDUINO UNO R3</text><text x="270" y="267" text-anchor="middle" class="small">ATmega328P · 5 V</text>
+<rect x="205" y="455" width="130" height="75" class="thin"/><text x="270" y="485" text-anchor="middle" class="value">ATmega328P</text><text x="270" y="506" text-anchor="middle" class="small">MCU</text>
+<line x1="445" y1="330" x2="485" y2="330" class="wire"/><text x="435" y="335" text-anchor="end" class="pin">D10 / CS</text><line x1="445" y1="400" x2="485" y2="400" class="wire"/><text x="435" y="405" text-anchor="end" class="pin">D11 / MOSI</text><line x1="445" y1="470" x2="485" y2="470" class="wire"/><text x="435" y="475" text-anchor="end" class="pin">D12 / MISO</text><line x1="445" y1="540" x2="485" y2="540" class="wire"/><text x="435" y="545" text-anchor="end" class="pin">D13 / SCK</text><line x1="445" y1="610" x2="485" y2="610" class="wire"/><text x="435" y="615" text-anchor="end" class="pin">D2 / INT</text>
+<line x1="95" y1="590" x2="60" y2="590" class="wire"/><text x="52" y="595" text-anchor="end" class="pin">D7 / RS</text><line x1="95" y1="619" x2="60" y2="619" class="wire"/><text x="52" y="624" text-anchor="end" class="pin">D6 / E</text><line x1="95" y1="648" x2="60" y2="648" class="wire"/><text x="52" y="653" text-anchor="end" class="pin">D5 / LCD D4</text><line x1="95" y1="677" x2="60" y2="677" class="wire"/><text x="52" y="682" text-anchor="end" class="pin">D4 / LCD D5</text><line x1="95" y1="706" x2="60" y2="706" class="wire"/><text x="52" y="711" text-anchor="end" class="pin">D3 / LCD D6</text><line x1="95" y1="735" x2="60" y2="735" class="wire"/><text x="52" y="740" text-anchor="end" class="pin">A0 / LCD D7</text><line x1="95" y1="764" x2="60" y2="764" class="wire"/><text x="52" y="769" text-anchor="end" class="pin">D8 / BUZZER</text>
+<!-- MCP -->
+<text x="565" y="290" class="ref">U2</text><rect x="565" y="305" width="290" height="340" class="sym"/>
+<text x="710" y="345" text-anchor="middle" class="part">MCP2515 CAN</text><text x="710" y="368" text-anchor="middle" class="small">CAN controller / transceiver</text>
+<line x1="525" y1="420" x2="565" y2="420" class="wire"/><text x="515" y="425" text-anchor="end" class="pin">CS</text><line x1="525" y1="450" x2="565" y2="450" class="wire"/><text x="515" y="455" text-anchor="end" class="pin">MOSI</text><line x1="525" y1="480" x2="565" y2="480" class="wire"/><text x="515" y="485" text-anchor="end" class="pin">MISO</text><line x1="525" y1="510" x2="565" y2="510" class="wire"/><text x="515" y="515" text-anchor="end" class="pin">SCK</text><line x1="525" y1="540" x2="565" y2="540" class="wire"/><text x="515" y="545" text-anchor="end" class="pin">INT</text><line x1="525" y1="570" x2="565" y2="570" class="wire"/><text x="515" y="575" text-anchor="end" class="pin">+5V</text><line x1="525" y1="600" x2="565" y2="600" class="wire"/><text x="515" y="605" text-anchor="end" class="pin">GND</text>
+<line x1="855" y1="455" x2="900" y2="455" class="wire"/><text x="910" y="460" class="net">CAN_H</text>
+<line x1="855" y1="505" x2="900" y2="505" class="wire"/><text x="910" y="510" class="net">CAN_L</text>
+<path d="M 485 330 H 500 V 420 H 525" class="wire"/><path d="M 485 400 H 500 V 450 H 525" class="wire"/><path d="M 485 470 H 500 V 480 H 525" class="wire"/><path d="M 485 540 H 500 V 510 H 525" class="wire"/><path d="M 485 610 H 500 V 540 H 525" class="wire"/>
+<!-- LCD -->
+<text x="1035" y="190" class="ref">DS1</text><rect x="1035" y="205" width="430" height="420" class="sym"/>
+<text x="1250" y="245" text-anchor="middle" class="part">LCD 16×2 (HD44780)</text>
+<rect x="1120" y="280" width="260" height="110" fill="#f8fbf7" stroke="#3f4c53" stroke-width="1.5"/>
+<text x="1250" y="325" text-anchor="middle" class="value">T:32C  H:76%</text><text x="1250" y="355" text-anchor="middle" class="value">S:164 L:19 F:NO</text>
+<line x1="995" y1="425" x2="1035" y2="425" class="wire"/><text x="985" y="430" text-anchor="end" class="pin">VSS / GND</text><line x1="995" y1="440" x2="1035" y2="440" class="wire"/><text x="985" y="445" text-anchor="end" class="pin">VDD / +5V</text><line x1="995" y1="455" x2="1035" y2="455" class="wire"/><text x="985" y="460" text-anchor="end" class="pin">VO / Contrast</text><line x1="995" y1="470" x2="1035" y2="470" class="wire"/><text x="985" y="475" text-anchor="end" class="pin">RS / D7</text><line x1="995" y1="485" x2="1035" y2="485" class="wire"/><text x="985" y="490" text-anchor="end" class="pin">RW / GND</text><line x1="995" y1="500" x2="1035" y2="500" class="wire"/><text x="985" y="505" text-anchor="end" class="pin">E / D6</text><line x1="995" y1="515" x2="1035" y2="515" class="wire"/><text x="985" y="520" text-anchor="end" class="pin">D4 / D5</text><line x1="995" y1="530" x2="1035" y2="530" class="wire"/><text x="985" y="535" text-anchor="end" class="pin">D5 / D4</text><line x1="995" y1="545" x2="1035" y2="545" class="wire"/><text x="985" y="550" text-anchor="end" class="pin">D6 / D3</text><line x1="995" y1="560" x2="1035" y2="560" class="wire"/><text x="985" y="565" text-anchor="end" class="pin">D7 / A0</text><line x1="995" y1="575" x2="1035" y2="575" class="wire"/><text x="985" y="580" text-anchor="end" class="pin">LED+ / +5V*</text><line x1="995" y1="590" x2="1035" y2="590" class="wire"/><text x="985" y="595" text-anchor="end" class="pin">LED− / GND</text>
+<!-- contrast pot -->
+<text x="1050" y="710" class="ref">RP1</text><rect x="1050" y="725" width="170" height="85" class="sym"/><text x="1135" y="758" text-anchor="middle" class="part">10 kΩ POT</text><text x="1135" y="783" text-anchor="middle" class="small">LCD contrast</text>
+<!-- resistor -->
+<text x="1290" y="710" class="ref">R1</text><rect x="1290" y="725" width="170" height="85" class="sym"/><text x="1375" y="758" text-anchor="middle" class="part">220 Ω</text><text x="1375" y="783" text-anchor="middle" class="small">Backlight limit*</text>
+<!-- buzzer -->
+<text x="1035" y="875" class="ref">BZ1</text><circle cx="1150" cy="900" r="42" class="sym"/><text x="1150" y="907" text-anchor="middle" class="part">BZ</text>
+<line x1="1095" y1="900" x2="1045" y2="900" class="wire"/><text x="1038" y="905" text-anchor="end" class="net">D8</text>
+<line x1="1192" y1="900" x2="1240" y2="900" class="wire"/><text x="1248" y="905" class="net">GND</text>
+<text x="90" y="970" class="small">LCD: RS=D7 · E=D6 · D4=D5 · D5=D4 · D6=D3 · D7=A0 · RW=GND. *Check backlight current-limiting resistor.</text>
+
+</svg>

@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000">
+<rect width="100%" height="100%" fill="#fff"/>
+<rect x="24" y="24" width="1552" height="952" fill="none" stroke="#a6afb4" stroke-width="1.2"/>
+<style>
+text{font-family:Arial,Helvetica,sans-serif;fill:#354149}
+.title{font-size:28px;font-weight:600}.sub{font-size:15px;fill:#6d797f}
+.wire{stroke:#78b9a7;stroke-width:2;fill:none;stroke-linecap:square;stroke-linejoin:round}
+.sym{stroke:#3f4c53;stroke-width:2;fill:#fff}.thin{stroke:#3f4c53;stroke-width:1.5;fill:none}
+.ref{font-size:13px;fill:#78848a;font-weight:600}.part{font-size:18px;font-weight:600}
+.pin{font-size:13px;fill:#4d5a61}.net{font-size:13px;fill:#478d7b;font-weight:600}
+.small{font-size:12px;fill:#6a777d}.value{font-size:14px;fill:#45535a;font-weight:600}
+</style>
+<text x="60" y="72" class="title">TRANSMITTER NODE — CIRCUIT SCHEMATIC</text>
+<text x="60" y="100" class="sub">Sensor modules → Arduino Uno / ATmega328P → MCP2515 CAN controller</text>
+<line x1="60" y1="122" x2="1540" y2="122" stroke="#657178" stroke-width="1.2"/>
+
+<!-- sensor module symbols -->
+
+<text x="90" y="180" class="ref">B1</text>
+<rect x="90" y="190" width="230" height="105" class="sym"/>
+<text x="205" y="220" text-anchor="middle" class="part">DHT11</text>
+<text x="205" y="241" text-anchor="middle" class="small">Temperature / humidity</text>
+<line x1="320" y1="250" x2="358" y2="250" class="wire"/>
+<text x="365" y="255" class="net">DHT_DATA</text>
+<line x1="125" y1="295" x2="125" y2="312" class="wire"/>
+<text x="125" y="329" text-anchor="middle" class="net">+5V</text>
+<line x1="285" y1="295" x2="285" y2="312" class="wire"/>
+<text x="285" y="329" text-anchor="middle" class="net">GND</text>
+
+<text x="90" y="380" class="ref">B2</text>
+<rect x="90" y="390" width="230" height="105" class="sym"/>
+<text x="205" y="420" text-anchor="middle" class="part">MQ-2</text>
+<text x="205" y="441" text-anchor="middle" class="small">Gas / smoke module</text>
+<line x1="320" y1="450" x2="358" y2="450" class="wire"/>
+<text x="365" y="455" class="net">MQ2_AO</text>
+<line x1="125" y1="495" x2="125" y2="512" class="wire"/>
+<text x="125" y="529" text-anchor="middle" class="net">+5V</text>
+<line x1="285" y1="495" x2="285" y2="512" class="wire"/>
+<text x="285" y="529" text-anchor="middle" class="net">GND</text>
+
+<text x="90" y="580" class="ref">B3</text>
+<rect x="90" y="590" width="230" height="105" class="sym"/>
+<text x="205" y="620" text-anchor="middle" class="part">LDR MODULE</text>
+<text x="205" y="641" text-anchor="middle" class="small">Light sensing</text>
+<line x1="320" y1="650" x2="358" y2="650" class="wire"/>
+<text x="365" y="655" class="net">LDR_AO</text>
+<line x1="125" y1="695" x2="125" y2="712" class="wire"/>
+<text x="125" y="729" text-anchor="middle" class="net">+5V</text>
+<line x1="285" y1="695" x2="285" y2="712" class="wire"/>
+<text x="285" y="729" text-anchor="middle" class="net">GND</text>
+
+<text x="90" y="780" class="ref">B4</text>
+<rect x="90" y="790" width="230" height="105" class="sym"/>
+<text x="205" y="820" text-anchor="middle" class="part">FLAME SENSOR</text>
+<text x="205" y="841" text-anchor="middle" class="small">Digital flame output</text>
+<line x1="320" y1="850" x2="358" y2="850" class="wire"/>
+<text x="365" y="855" class="net">FLAME_DO</text>
+<line x1="125" y1="895" x2="125" y2="912" class="wire"/>
+<text x="125" y="929" text-anchor="middle" class="net">+5V</text>
+<line x1="285" y1="895" x2="285" y2="912" class="wire"/>
+<text x="285" y="929" text-anchor="middle" class="net">GND</text>
+<!-- Arduino -->
+<text x="720" y="178" class="ref">U1</text>
+<rect x="720" y="195" width="390" height="700" class="sym"/>
+<text x="915" y="232" text-anchor="middle" class="part">ARDUINO UNO R3</text>
+<text x="915" y="254" text-anchor="middle" class="small">ATmega328P · 5 V</text>
+<rect x="850" y="510" width="130" height="78" class="thin"/>
+<text x="915" y="543" text-anchor="middle" class="value">ATmega328P</text><text x="915" y="564" text-anchor="middle" class="small">MCU</text>
+<line x1="680" y1="310" x2="720" y2="310" class="wire"/><text x="730" y="304" class="pin">A3</text><line x1="680" y1="455" x2="720" y2="455" class="wire"/><text x="730" y="449" class="pin">A0</text><line x1="680" y1="600" x2="720" y2="600" class="wire"/><text x="730" y="594" class="pin">A1</text><line x1="680" y1="745" x2="720" y2="745" class="wire"/><text x="730" y="739" class="pin">A2</text>
+<line x1="1110" y1="335" x2="1150" y2="335" class="wire"/><text x="1098" y="330" text-anchor="end" class="pin">D10 / CS</text><line x1="1110" y1="435" x2="1150" y2="435" class="wire"/><text x="1098" y="430" text-anchor="end" class="pin">D11 / MOSI</text><line x1="1110" y1="535" x2="1150" y2="535" class="wire"/><text x="1098" y="530" text-anchor="end" class="pin">D12 / MISO</text><line x1="1110" y1="635" x2="1150" y2="635" class="wire"/><text x="1098" y="630" text-anchor="end" class="pin">D13 / SCK</text><line x1="1110" y1="735" x2="1150" y2="735" class="wire"/><text x="1098" y="730" text-anchor="end" class="pin">D2 / INT</text>
+<line x1="915" y1="195" x2="915" y2="168" class="wire"/><text x="915" y="158" text-anchor="middle" class="net">+5V</text>
+<line x1="915" y1="895" x2="915" y2="920" class="wire"/><text x="915" y="940" text-anchor="middle" class="net">GND</text>
+<!-- sensor data routes -->
+<path d="M 638 250 H 665 V 310 H 720" class="wire"/>
+<path d="M 638 450 H 675 V 455 H 720" class="wire"/>
+<path d="M 638 650 H 685 V 600 H 720" class="wire"/>
+<path d="M 638 850 H 695 V 745 H 720" class="wire"/>
+<!-- CAN module -->
+<text x="1245" y="270" class="ref">U2</text>
+<rect x="1245" y="285" width="270" height="425" class="sym"/>
+<text x="1380" y="325" text-anchor="middle" class="part">MCP2515 CAN</text>
+<text x="1380" y="347" text-anchor="middle" class="small">Controller + transceiver</text>
+<line x1="1205" y1="390" x2="1245" y2="390" class="wire"/><text x="1195" y="395" text-anchor="end" class="pin">CS</text><line x1="1205" y1="433" x2="1245" y2="433" class="wire"/><text x="1195" y="438" text-anchor="end" class="pin">SI / MOSI</text><line x1="1205" y1="476" x2="1245" y2="476" class="wire"/><text x="1195" y="481" text-anchor="end" class="pin">SO / MISO</text><line x1="1205" y1="519" x2="1245" y2="519" class="wire"/><text x="1195" y="524" text-anchor="end" class="pin">SCK</text><line x1="1205" y1="562" x2="1245" y2="562" class="wire"/><text x="1195" y="567" text-anchor="end" class="pin">INT</text><line x1="1205" y1="605" x2="1245" y2="605" class="wire"/><text x="1195" y="610" text-anchor="end" class="pin">+5V</text><line x1="1205" y1="648" x2="1245" y2="648" class="wire"/><text x="1195" y="653" text-anchor="end" class="pin">GND</text>
+<line x1="1515" y1="475" x2="1550" y2="475" class="wire"/><text x="1560" y="480" class="net">CAN_H</text>
+<line x1="1515" y1="530" x2="1550" y2="530" class="wire"/><text x="1560" y="535" class="net">CAN_L</text>
+<!-- SPI net connections -->
+<path d="M 1150 335 H 1180 V 390 H 1205" class="wire"/><path d="M 1150 435 H 1180 V 433 H 1205" class="wire"/><path d="M 1150 535 H 1180 V 476 H 1205" class="wire"/><path d="M 1150 635 H 1180 V 519 H 1205" class="wire"/><path d="M 1150 735 H 1180 V 562 H 1205" class="wire"/>
+<text x="95" y="955" class="small">Sensor outputs: DHT_DATA→A3 · MQ2_AO→A0 · LDR_AO→A1 · FLAME_DO→A2</text>
+
+</svg>
