@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" role="img" aria-labelledby="title desc">
+<title id="title">TRANSMITTER NODE</title>
+<desc id="desc">Sensor interfaces, Arduino Uno controller and MCP2515 CAN transmitter</desc>
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f7f9fc"/><stop offset="1" stop-color="#e8eef5"/></linearGradient>
+  <linearGradient id="blue" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2877c7"/><stop offset="1" stop-color="#15518f"/></linearGradient>
+  <linearGradient id="pcb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#168b62"/><stop offset="1" stop-color="#075c45"/></linearGradient>
+  <linearGradient id="lcd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d8ff75"/><stop offset="1" stop-color="#a9d948"/></linearGradient>
+  <filter id="shadow" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="10" stdDeviation="12" flood-color="#183047" flood-opacity=".15"/></filter>
+  <style>
+    .heading{font:700 38px Arial,sans-serif;fill:#132d4b;letter-spacing:.5px}
+    .sub{font:400 20px Arial,sans-serif;fill:#55708a}
+    .paneltitle{font:700 22px Arial,sans-serif;fill:#fff;letter-spacing:1px}
+    .label{font:700 19px Arial,sans-serif;fill:#163653}
+    .small{font:400 16px Arial,sans-serif;fill:#456078}
+    .tiny{font:700 13px Arial,sans-serif;fill:#eaf4ff}
+    .white{fill:#fff}
+    .wireRed{fill:none;stroke:#e44b4b;stroke-width:7;stroke-linecap:round;stroke-linejoin:round}
+    .wireBlack{fill:none;stroke:#263646;stroke-width:7;stroke-linecap:round;stroke-linejoin:round}
+    .wireYellow{fill:none;stroke:#e6ba37;stroke-width:8;stroke-linecap:round;stroke-linejoin:round}
+    .wireGreen{fill:none;stroke:#229d6f;stroke-width:8;stroke-linecap:round;stroke-linejoin:round}
+    .wireBlue{fill:none;stroke:#2788ce;stroke-width:7;stroke-linecap:round;stroke-linejoin:round}
+  </style>
+</defs>
+<rect width="1600" height="900" fill="url(#bg)"/>
+<rect x="0" y="0" width="1600" height="120" fill="#fff"/>
+<rect x="0" y="116" width="1600" height="4" fill="#2a76b9"/>
+<text x="70" y="66" class="heading">TRANSMITTER NODE</text>
+<text x="72" y="98" class="sub">Sensor interfaces, Arduino Uno controller and MCP2515 CAN transmitter</text>
+
+<rect x="65" y="160" width="1470" height="640" rx="26" fill="#fff" stroke="#d4e0eb" stroke-width="3" filter="url(#shadow)"/>
+<rect x="65" y="160" width="1470" height="70" rx="24" fill="#174c80"/>
+<text x="105" y="205" class="paneltitle">SENSOR ACQUISITION AND CAN TRANSMISSION</text>
+
+<g transform="translate(510 390)" filter="url(#shadow)">
+ <rect width="390" height="230" rx="18" fill="url(#blue)" stroke="#0d3f70" stroke-width="4"/>
+ <rect x="18" y="18" width="54" height="34" rx="5" fill="#c7d1dc" stroke="#536578" stroke-width="3"/>
+ <rect x="26" y="26" width="37" height="18" rx="3" fill="#506274"/>
+ <rect x="318" y="22" width="42" height="28" rx="5" fill="#d8e3ed" stroke="#586d80" stroke-width="3"/>
+ <rect x="119" y="73" width="152" height="90" rx="7" fill="#171f29" stroke="#91a8bb" stroke-width="3"/>
+ <rect x="137" y="93" width="116" height="50" rx="4" fill="#252d39"/>
+ <text x="195" y="124" text-anchor="middle" font-family="Arial" font-size="20" font-weight="700" fill="#d9ebff">ATmega328P</text>
+ <text x="195" y="212" text-anchor="middle" font-family="Arial" font-size="20" font-weight="700" fill="#fff">ARDUINO UNO</text>
+ <rect x="22" y="-8" width="12" height="16" rx="2" fill="#e6c36c"/><rect x="22" y="222" width="12" height="16" rx="2" fill="#e6c36c"/><rect x="47" y="-8" width="12" height="16" rx="2" fill="#e6c36c"/><rect x="47" y="222" width="12" height="16" rx="2" fill="#e6c36c"/><rect x="72" y="-8" width="12" height="16" rx="2" fill="#e6c36c"/><rect x="72" y="222" width="12" height="16" rx="2" fill="#e6c36c"/><rect x="97" y="-8" width="12" height="16" rx="2" fill="#e6c36c"/><rect x="97" y="222" width="12" height="16" rx="2" fill="#e6c36c"/><rect x="122" y="-8" width="12" height="16" rx="2" fill="#e6c36c"/><rect x="122" y="222" width="12" height="16" rx="2" fill="#e6c36c"/><rect x="147" y="-8" width="12" height="16" rx="2" fill="#e6c36c"/><rect x="147" y="222" width="12" height="16" rx="2" fill="#e6c36c"/><rect x="172" y="-8" width="12" height="16" rx="2" fill="#e6c36c"/><rect x="172" y="222" width="12" height="16" rx="2" fill="#e6c36c"/><rect x="197" y="-8" width="12" height="16" rx="2" fill="#e6c36c"/><rect x="197" y="222" width="12" height="16" rx="2" fill="#e6c36c"/><rect x="222" y="-8" width="12" height="16" rx="2" fill="#e6c36c"/><rect x="222" y="222" width="12" height="16" rx="2" fill="#e6c36c"/><rect x="247" y="-8" width="12" height="16" rx="2" fill="#e6c36c"/><rect x="247" y="222" width="12" height="16" rx="2" fill="#e6c36c"/>
+ <circle cx="18" cy="208" r="6" fill="#ffcf48"/><circle cx="370" cy="20" r="6" fill="#ffcf48"/>
+</g>
+
+<g transform="translate(1120 420)" filter="url(#shadow)">
+ <rect width="260" height="170" rx="13" fill="#147c5b" stroke="#07523e" stroke-width="4"/>
+ <rect x="20" y="26" width="86" height="84" rx="5" fill="#1b2938" stroke="#8ca6b5" stroke-width="3"/>
+ <text x="63" y="75" text-anchor="middle" font-family="Arial" font-size="17" font-weight="700" fill="#e7f1f6">MCP</text>
+ <rect x="213" y="30" width="31" height="75" rx="4" fill="#d6a83b" stroke="#6e5120" stroke-width="3"/>
+ <circle cx="13" cy="13" r="5" fill="#e5d8ad"/><circle cx="247" cy="13" r="5" fill="#e5d8ad"/>
+ <circle cx="13" cy="157" r="5" fill="#e5d8ad"/><circle cx="247" cy="157" r="5" fill="#e5d8ad"/>
+ <text x="130" y="160" text-anchor="middle" font-family="Arial" font-size="15" font-weight="700" fill="#fff">MCP2515 CAN</text>
+</g>
+<path d="M900 500 H1120" class="wireGreen"/>
+<text x="1010" y="470" text-anchor="middle" class="label">SPI</text>
+<g transform="translate(105 270)" filter="url(#shadow)">
+ <rect width="300" height="155" rx="16" fill="#fff" stroke="#ccdae7" stroke-width="2"/>
+ <rect x="26" y="45" width="54" height="60" rx="8" fill="#27b9d4" stroke="#087e9c" stroke-width="4"/><g stroke="#d7f8ff" stroke-width="3"><path d="M35 52 V98"/><path d="M47 52 V98"/><path d="M59 52 V98"/><path d="M71 52 V98"/></g>
+ <text x="215" y="61" class="label">DHT11</text>
+ <text x="215" y="91" class="small">Temperature / humidity</text>
+ <text x="215" y="119" font-family="Arial" font-size="14" fill="#7890a5">SENSOR INPUT</text>
+ </g>
+<g transform="translate(105 460)" filter="url(#shadow)">
+ <rect width="300" height="155" rx="16" fill="#fff" stroke="#ccdae7" stroke-width="2"/>
+ <circle cx="54" cy="76" r="31" fill="#c4cbd1" stroke="#6c7b88" stroke-width="5"/><circle cx="54" cy="76" r="17" fill="#7e8b95"/>
+ <text x="215" y="61" class="label">MQ-2</text>
+ <text x="215" y="91" class="small">Gas / smoke</text>
+ <text x="215" y="119" font-family="Arial" font-size="14" fill="#7890a5">SENSOR INPUT</text>
+ </g>
+<g transform="translate(105 650)" filter="url(#shadow)">
+ <rect width="300" height="155" rx="16" fill="#fff" stroke="#ccdae7" stroke-width="2"/>
+ <rect x="23" y="48" width="64" height="56" rx="8" fill="#1e5d9c"/><circle cx="55" cy="76" r="18" fill="#e6b65a" stroke="#f7e6a0" stroke-width="4"/>
+ <text x="215" y="61" class="label">LDR</text>
+ <text x="215" y="91" class="small">Light intensity</text>
+ <text x="215" y="119" font-family="Arial" font-size="14" fill="#7890a5">SENSOR INPUT</text>
+ </g>
+<g transform="translate(1110 650)" filter="url(#shadow)">
+ <rect width="300" height="155" rx="16" fill="#fff" stroke="#ccdae7" stroke-width="2"/>
+ <rect x="31" y="46" width="50" height="60" rx="8" fill="#205b92"/><circle cx="56" cy="72" r="12" fill="#172432"/><circle cx="56" cy="72" r="5" fill="#ef5b45"/>
+ <text x="215" y="61" class="label">FLAME SENSOR</text>
+ <text x="215" y="91" class="small">Flame detection</text>
+ <text x="215" y="119" font-family="Arial" font-size="14" fill="#7890a5">SENSOR INPUT</text>
+ </g>
+<path d="M405 345 H470 V440 H510" class="wireBlue"/>
+<path d="M405 535 H455 V510 H510" class="wireRed"/>
+<path d="M405 725 H460 V560 H510" class="wireYellow"/>
+<path d="M1110 725 H1020 V590 H900" class="wireGreen"/>
+<rect x="945" y="285" width="470" height="70" rx="14" fill="#eaf3fa"/>
+<text x="1180" y="315" text-anchor="middle" class="label">CAN FRAME TRANSMISSION</text>
+<text x="1180" y="340" text-anchor="middle" class="small">MCP2515 controller + CAN transceiver</text>
+<text x="960" y="705" class="label">CAN MESSAGE GROUPS</text>
+<text x="960" y="740" class="small">0x100 Temperature / Humidity   •   0x101 MQ-2</text>
+<text x="960" y="770" class="small">0x102 LDR   •   0x103 Flame status</text>
+
+<text x="70" y="864" class="small">Arduino ATmega328P  •  MCP2515 CAN  •  Environmental sensor monitoring</text>
+<text x="1530" y="864" text-anchor="end" class="small">SYSTEM VISUALIZATION</text>
+</svg>
